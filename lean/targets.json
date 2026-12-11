@@ -24,6 +24,30 @@
           "value": "确定每个固定阶的两个极值类，并分类所有达到极值的图。两个比较均覆盖独立多项式序所规定的整个闭区间。"
         }
       },
+      "review": {
+        "boundary_cases": "At order three every model is the triangle. At order four the triangle with a path and the triangle with leaves are isomorphic, and their polynomial agrees with that of the four-cycle. Both comparisons allow the endpoints of their respective closed intervals.",
+        "correspondence": {
+          "conclusion": "Both weak comparisons hold for the entire family at each order. The two polynomial equalities are each characterized by the corresponding isomorphism types, with the four-cycle included in the upper class at order four.",
+          "correspondence": "The fixed-size labeled graph model describes every finite graph in the question up to isomorphism. Its finite subset evaluation is the independence polynomial and each pointwise comparison uses the correct right-hand zero.",
+          "definitions": "The target uses the finite independence polynomial, the greatest real zero of the right operand, closed-interval comparison, and independence equivalence by polynomial identity. Graph representatives are specified by explicit symmetric adjacency and recognized by graph isomorphism.",
+          "hypotheses": "Every finite simple undirected connected graph with exactly one cycle is included, at each order at least three. The target labels the vertices by a finite type and counts ordered adjacent pairs to express the edge count.",
+          "reviewer": "site-review-BoFepIAl7y1hEaEObt_QtFLukV_acNkIE_6JeT6_cVs",
+          "scope": "This is the connected unicyclic question cited by Beaton and Cameron. Their Theorem Two dot Seven supplies the two bounds, and Theorem Two dot Five and Lemma Two dot Six supply the equality cases. The separate triangle-free comparison is Conjecture Five dot Five.",
+          "source_statement": "Question Two dot One on page four asks for extremal elements among connected unicyclic graphs in the independence-polynomial order. The introductory paragraph on the same page specifies a fixed order. The question cites Oboudi’s paper listed as reference twenty-two on page twenty-five."
+        },
+        "dependencies": "The statement uses Mathlib finite sets, simple graphs, connectivity, and ordered real numbers. The written classification uses Csikvári’s order, Oboudi’s cycle-equivalence classification and Beaton and Cameron’s upper-class lemma.",
+        "domains": "The order is a natural number at least three, graph vertices are a finite label set of that order, independent sets are finite vertex subsets, and polynomial arguments and roots are real.",
+        "evidence": {
+          "audit_sha256": "11cbc807058a3ef402847e000499a66a2198b5144a6927f3a134300298c40290",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35808723b6091311c8e125c37d229ce1bd5c4930de112ea9a9bdee45acf465b8"
+        },
+        "nonvacuity": "The cycle and the triangle with leaves belong to the family for every allowed order. The greatest real zero exists for each nonempty graph used in a comparison. The order predicates require that zero explicitly.",
+        "preparer": "site-publication-1e06b36b8f04d8543f5701fb8eaf7318d0574c2b",
+        "reviewer": "site-review-BoFepIAl7y1hEaEObt_QtFLukV_acNkIE_6JeT6_cVs",
+        "source_sha256": "94a6ca5c763c24f654ae63a53bccf43f6d1c81c5ec951127df939c319ec345c5",
+        "target_digest": "18eb8e7281027a1ab5bb4f08953f034a3443ebe85e391555bbb8f92b09b286fa"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Oboudi"
@@ -34,7 +58,7 @@
         "revision": "1e06b36b8f04d8543f5701fb8eaf7318d0574c2b",
         "sha256": "94a6ca5c763c24f654ae63a53bccf43f6d1c81c5ec951127df939c319ec345c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "18eb8e7281027a1ab5bb4f08953f034a3443ebe85e391555bbb8f92b09b286fa"
     }
   }
