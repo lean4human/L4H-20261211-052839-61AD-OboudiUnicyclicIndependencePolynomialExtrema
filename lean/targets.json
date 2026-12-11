@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052839-61AD-OboudiUnicyclicIndependencePolynomialExtrema",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed $n\\ge 3$, which independence-equivalence classes are minimal and maximal in the independence-polynomial order on connected unicyclic graphs of order $n$?\n\nVerify the full classification given by Beaton and Cameron. Let $C_n$ be the cycle on $n$ vertices. Form $D_n$ by identifying one endpoint of a path of $n-3$ edges with one vertex of a triangle, with every other path vertex new. Form $U_n$ from a triangle by attaching $n-3$ new leaves to a single triangle vertex. For every graph $G$ in the family,\n$$C_n\\preceq G\\preceq U_n.$$\nThe least class is $[C_n]$, attained exactly by graphs isomorphic to $C_n$ or $D_n$. The greatest class is $[U_n]$, attained exactly by graphs isomorphic to $U_n$ or, when $n=4$, to $C_4$.",
+          "title": "Oboudi’s question on extremal connected unicyclic graphs in the independence-polynomial order",
+          "value": "Identifies both extremal classes at every fixed order and classifies all graphs attaining them. The comparisons control evaluations throughout the closed intervals of the independence-polynomial order."
+        },
+        "zh": {
+          "statement": "对每个固定的 $n\\ge 3$，在 $n$ 阶连通单圈图的独立多项式序中，哪些独立等价类是极小元，哪些是极大元？\n\n验证 Beaton 与 Cameron 给出的完整分类。令 $C_n$ 为 $n$ 阶圈图。将一条有 $n-3$ 条边的路径的一个端点与三角形的一个顶点合并，路径的其余顶点均为新顶点，得到 $D_n$。在三角形的同一个顶点上接入 $n-3$ 个新叶子，得到 $U_n$。对该图族中的每个图 $G$，都有\n$$C_n\\preceq G\\preceq U_n.$$\n最小类是 $[C_n]$，恰由与 $C_n$ 或 $D_n$ 同构的图达到。最大类是 $[U_n]$，恰由与 $U_n$ 同构的图达到，当 $n=4$ 时还包括与 $C_4$ 同构的图。",
+          "title": "Oboudi 关于连通单圈图的独立多项式序极值问题",
+          "value": "确定每个固定阶的两个极值类，并分类所有达到极值的图。两个比较均覆盖独立多项式序所规定的整个闭区间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Oboudi"
+        ],
+        "locator": "Question Two dot One on printed page four of the second arXiv version of Beaton and Cameron’s paper, crediting their reference twenty-two.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Reza Oboudi posed the question. Iain Beaton and Ben Cameron answered it in Theorem Two dot Seven, using their Lemma Two dot Six and Oboudi’s cycle equivalence classification quoted as Theorem Two dot Five.",
+        "revision": "1e06b36b8f04d8543f5701fb8eaf7318d0574c2b",
+        "sha256": "94a6ca5c763c24f654ae63a53bccf43f6d1c81c5ec951127df939c319ec345c5"
+      },
+      "state": "preparing",
+      "target_digest": "18eb8e7281027a1ab5bb4f08953f034a3443ebe85e391555bbb8f92b09b286fa"
+    }
+  }
 }
