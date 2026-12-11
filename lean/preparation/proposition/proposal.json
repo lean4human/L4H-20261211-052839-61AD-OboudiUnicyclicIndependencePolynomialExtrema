@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite, simple and undirected. Fix an integer $n\\ge 3$ and let $G$ be any connected graph on $n$ vertices containing exactly one cycle.",
+      "id": "graph-family",
+      "lean_fragment": "    let isConnectedUnicyclic : SimpleGraph (Fin n) → Prop :=\n      fun G =>\n        let adjacentPair : Fin n × Fin n → Prop := fun e => G.Adj e.1 e.2\n        letI : DecidablePred adjacentPair := fun e => Classical.propDecidable _\n        G.Connected ∧ ((Finset.univ : Finset (Fin n × Fin n)).filter adjacentPair).card = 2 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty graph $H$, let $\\mathcal{I}(H)$ be the family of its independent vertex sets and write\n$$I(H,x)=\\sum_{S\\in\\mathcal{I}(H)} x^{|S|},$$\nwhere an independent set is a subset with no adjacent pair.",
+      "id": "polynomial-evaluation",
+      "lean_fragment": "    let independent : (Fin n → Fin n → Prop) → Finset (Fin n) → Prop :=\n      fun adj S => ∀ a ∈ S, ∀ b ∈ S, a ≠ b → ¬ adj a b\n    let eval : (Fin n → Fin n → Prop) → ℝ → ℝ :=\n      fun adj x =>\n        Finset.sum (Finset.univ : Finset (Fin n)).powerset (fun S =>\n          letI : Decidable (independent adj S) := Classical.propDecidable _\n          if independent adj S then x ^ S.card else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\xi(H)$ for the greatest real zero of $I(H,x)$. The weak order $H\\preceq G$ means\n$$I(H,x)\\ge I(G,x)\\qquad\\text{for every }x\\in[\\xi(G),0].$$",
+      "id": "greatest-root-order",
+      "lean_fragment": "    let below : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=\n      fun f g => ∃ r : ℝ, IsGreatest {x : ℝ | g x = 0} r ∧\n        ∀ x ∈ Set.Icc r 0, g x ≤ f x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_n$ be the cycle on $n$ vertices. Form $D_n$ by identifying one endpoint of a path of $n-3$ edges with one vertex of a triangle, with every other path vertex new. Form $U_n$ from a triangle by attaching $n-3$ new leaves to a single triangle vertex.",
+      "id": "model-graphs",
+      "lean_fragment": "    let undirected : (Fin n → Fin n → Prop) → Fin n → Fin n → Prop :=\n      fun rel i j => rel i j ∨ rel j i\n    let cycleAdj : Fin n → Fin n → Prop := undirected fun i j =>\n      i.val + 1 = j.val ∨ (i.val + 1 = n ∧ j.val = 0)\n    let triangleWithPathAdj : Fin n → Fin n → Prop := undirected fun i j =>\n      i.val + 1 = j.val ∨ (i.val = 0 ∧ j.val = 2)\n    let triangleWithLeavesAdj : Fin n → Fin n → Prop := undirected fun i j =>\n      (i.val = 0 ∧ 0 < j.val) ∨ (i.val = 1 ∧ j.val = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every graph $G$ in the family,\n$$C_n\\preceq G\\preceq U_n.$$",
+      "id": "universal-bounds",
+      "lean_fragment": "      below (eval cycleAdj) (eval G.Adj) ∧\n      below (eval G.Adj) (eval triangleWithLeavesAdj) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partial order is on independence-equivalence classes, with $[H]=[G]$ exactly when the polynomials $I(H,x)$ and $I(G,x)$ are identical.",
+      "id": "polynomial-classes",
+      "lean_fragment": "    let samePolynomial : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=\n      fun f g => ∀ x : ℝ, f x = g x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The least class is $[C_n]$, attained exactly by graphs isomorphic to $C_n$ or $D_n$.",
+      "id": "least-class-equality",
+      "lean_fragment": "      (samePolynomial (eval G.Adj) (eval cycleAdj) ↔\n        hasShape G cycleAdj ∨ hasShape G triangleWithPathAdj)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The greatest class is $[U_n]$, attained exactly by graphs isomorphic to $U_n$ or, when $n=4$, to $C_4$.",
+      "id": "greatest-class-equality",
+      "lean_fragment": "      (samePolynomial (eval G.Adj) (eval triangleWithLeavesAdj) ↔\n        hasShape G triangleWithLeavesAdj ∨ (n = 4 ∧ hasShape G cycleAdj))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e06b36b8f04d8543f5701fb8eaf7318d0574c2b",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies both extremal independence-equivalence classes and classifies their representatives. The cycle and a triangle with an attached path attain the lower extreme. A triangle with leaves attached at one vertex attains the upper extreme, together with the four-cycle at order four.",
+      "credit": "Mohammad Reza Oboudi posed the question, as cited by Iain Beaton and Ben Cameron in Question Two dot One. They answered it in Theorem Two dot Seven, using their upper equality classification and Oboudi’s cycle classification.",
+      "motivation": "Oboudi asked which connected unicyclic graphs of a fixed order lie at the two extremes of the independence-polynomial order. The comparisons govern the polynomial values throughout closed greatest-root intervals.",
+      "statement": "For each fixed $n\\ge 3$, which independence-equivalence classes are minimal and maximal in the independence-polynomial order on connected unicyclic graphs of order $n$?\n\nVerify the full classification given by Beaton and Cameron. Let $C_n$ be the cycle on $n$ vertices. Form $D_n$ by identifying one endpoint of a path of $n-3$ edges with one vertex of a triangle, with every other path vertex new. Form $U_n$ from a triangle by attaching $n-3$ new leaves to a single triangle vertex. For every graph $G$ in the family,\n$$C_n\\preceq G\\preceq U_n.$$\nThe least class is $[C_n]$, attained exactly by graphs isomorphic to $C_n$ or $D_n$. The greatest class is $[U_n]$, attained exactly by graphs isomorphic to $U_n$ or, when $n=4$, to $C_4$.",
+      "title": "Oboudi’s question on extremal connected unicyclic graphs in the independence-polynomial order"
+    },
+    "zh": {
+      "contribution": "目标确定两个极值等价类及其全部代表。下界由圈图和在三角形顶点接路径的图达到。上界由在三角形同一顶点接若干叶子的图达到，四阶时四圈图也达到上界。",
+      "credit": "Mohammad Reza Oboudi 提出了问题。Iain Beaton 与 Ben Cameron 在问题二点一转述，在定理二点七解答，并使用他们的上端取等分类及 Oboudi 的圈图等价分类。",
+      "motivation": "Oboudi 问固定阶连通单圈图在独立多项式序中由哪些等价类取得两个极值。这个序比较从最大实根到零的整个闭区间上的多项式取值。",
+      "statement": "对每个固定的 $n\\ge 3$，在 $n$ 阶连通单圈图的独立多项式序中，哪些独立等价类是极小元，哪些是极大元？\n\n验证 Beaton 与 Cameron 给出的完整分类。令 $C_n$ 为 $n$ 阶圈图。将一条有 $n-3$ 条边的路径的一个端点与三角形的一个顶点合并，路径的其余顶点均为新顶点，得到 $D_n$。在三角形的同一个顶点上接入 $n-3$ 个新叶子，得到 $U_n$。对该图族中的每个图 $G$，都有\n$$C_n\\preceq G\\preceq U_n.$$\n最小类是 $[C_n]$，恰由与 $C_n$ 或 $D_n$ 同构的图达到。最大类是 $[U_n]$，恰由与 $U_n$ 同构的图达到，当 $n=4$ 时还包括与 $C_4$ 同构的图。",
+      "title": "Oboudi 关于连通单圈图的独立多项式序极值问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052839-61AD-OboudiUnicyclicIndependencePolynomialExtrema",
+  "review_scope": {
+    "boundary_cases": "At order three every model is the triangle. At order four the triangle with a path and the triangle with leaves are isomorphic, and their polynomial agrees with that of the four-cycle. Both comparisons allow the endpoints of their respective closed intervals.",
+    "correspondence": {
+      "conclusion": "Both weak comparisons hold for the entire family at each order. The two polynomial equalities are each characterized by the corresponding isomorphism types, with the four-cycle included in the upper class at order four.",
+      "correspondence": "The fixed-size labeled graph model describes every finite graph in the question up to isomorphism. Its finite subset evaluation is the independence polynomial and each pointwise comparison uses the correct right-hand zero.",
+      "definitions": "The target uses the finite independence polynomial, the greatest real zero of the right operand, closed-interval comparison, and independence equivalence by polynomial identity. Graph representatives are specified by explicit symmetric adjacency and recognized by graph isomorphism.",
+      "hypotheses": "Every finite simple undirected connected graph with exactly one cycle is included, at each order at least three. The target labels the vertices by a finite type and counts ordered adjacent pairs to express the edge count.",
+      "reviewer": "site-review-BoFepIAl7y1hEaEObt_QtFLukV_acNkIE_6JeT6_cVs",
+      "scope": "This is the connected unicyclic question cited by Beaton and Cameron. Their Theorem Two dot Seven supplies the two bounds, and Theorem Two dot Five and Lemma Two dot Six supply the equality cases. The separate triangle-free comparison is Conjecture Five dot Five.",
+      "source_statement": "Question Two dot One on page four asks for extremal elements among connected unicyclic graphs in the independence-polynomial order. The introductory paragraph on the same page specifies a fixed order. The question cites Oboudi’s paper listed as reference twenty-two on page twenty-five."
+    },
+    "dependencies": "The statement uses Mathlib finite sets, simple graphs, connectivity, and ordered real numbers. The written classification uses Csikvári’s order, Oboudi’s cycle-equivalence classification and Beaton and Cameron’s upper-class lemma.",
+    "domains": "The order is a natural number at least three, graph vertices are a finite label set of that order, independent sets are finite vertex subsets, and polynomial arguments and roots are real.",
+    "nonvacuity": "The cycle and the triangle with leaves belong to the family for every allowed order. The greatest real zero exists for each nonempty graph used in a comparison. The order predicates require that zero explicitly.",
+    "preparer": "site-publication-1e06b36b8f04d8543f5701fb8eaf7318d0574c2b",
+    "reviewer": "site-review-BoFepIAl7y1hEaEObt_QtFLukV_acNkIE_6JeT6_cVs",
+    "source_sha256": "94a6ca5c763c24f654ae63a53bccf43f6d1c81c5ec951127df939c319ec345c5",
+    "target_digest": "18eb8e7281027a1ab5bb4f08953f034a3443ebe85e391555bbb8f92b09b286fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Oboudi"
+    ],
+    "locator": "Question Two dot One on printed page four of the second arXiv version of Beaton and Cameron’s paper, crediting their reference twenty-two.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Reza Oboudi posed the question. Iain Beaton and Ben Cameron answered it in Theorem Two dot Seven, using their Lemma Two dot Six and Oboudi’s cycle equivalence classification quoted as Theorem Two dot Five.",
+    "revision": "1e06b36b8f04d8543f5701fb8eaf7318d0574c2b",
+    "sha256": "94a6ca5c763c24f654ae63a53bccf43f6d1c81c5ec951127df939c319ec345c5"
+  },
+  "source_digest": "94a6ca5c763c24f654ae63a53bccf43f6d1c81c5ec951127df939c319ec345c5",
+  "sources": {
+    "README.md": {
+      "sha256": "94a6ca5c763c24f654ae63a53bccf43f6d1c81c5ec951127df939c319ec345c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    let independent : (Fin n → Fin n → Prop) → Finset (Fin n) → Prop :=\n      fun adj S => ∀ a ∈ S, ∀ b ∈ S, a ≠ b → ¬ adj a b\n    let eval : (Fin n → Fin n → Prop) → ℝ → ℝ :=\n      fun adj x =>\n        Finset.sum (Finset.univ : Finset (Fin n)).powerset (fun S =>\n          letI : Decidable (independent adj S) := Classical.propDecidable _\n          if independent adj S then x ^ S.card else 0)\n    let isConnectedUnicyclic : SimpleGraph (Fin n) → Prop :=\n      fun G =>\n        let adjacentPair : Fin n × Fin n → Prop := fun e => G.Adj e.1 e.2\n        letI : DecidablePred adjacentPair := fun e => Classical.propDecidable _\n        G.Connected ∧ ((Finset.univ : Finset (Fin n × Fin n)).filter adjacentPair).card = 2 * n\n    let below : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=\n      fun f g => ∃ r : ℝ, IsGreatest {x : ℝ | g x = 0} r ∧\n        ∀ x ∈ Set.Icc r 0, g x ≤ f x\n    let samePolynomial : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=\n      fun f g => ∀ x : ℝ, f x = g x\n    let undirected : (Fin n → Fin n → Prop) → Fin n → Fin n → Prop :=\n      fun rel i j => rel i j ∨ rel j i\n    let cycleAdj : Fin n → Fin n → Prop := undirected fun i j =>\n      i.val + 1 = j.val ∨ (i.val + 1 = n ∧ j.val = 0)\n    let triangleWithPathAdj : Fin n → Fin n → Prop := undirected fun i j =>\n      i.val + 1 = j.val ∨ (i.val = 0 ∧ j.val = 2)\n    let triangleWithLeavesAdj : Fin n → Fin n → Prop := undirected fun i j =>\n      (i.val = 0 ∧ 0 < j.val) ∨ (i.val = 1 ∧ j.val = 2)\n    let hasShape : SimpleGraph (Fin n) → (Fin n → Fin n → Prop) → Prop :=\n      fun G adj => ∃ e : Fin n ≃ Fin n, ∀ i j, G.Adj i j ↔ adj (e i) (e j)\n    ∀ G : SimpleGraph (Fin n), isConnectedUnicyclic G →\n      below (eval cycleAdj) (eval G.Adj) ∧\n      below (eval G.Adj) (eval triangleWithLeavesAdj) ∧\n      (samePolynomial (eval G.Adj) (eval cycleAdj) ↔\n        hasShape G cycleAdj ∨ hasShape G triangleWithPathAdj) ∧\n      (samePolynomial (eval G.Adj) (eval triangleWithLeavesAdj) ↔\n        hasShape G triangleWithLeavesAdj ∨ (n = 4 ∧ hasShape G cycleAdj))\n",
+    "state": "preparing",
+    "target_digest": "18eb8e7281027a1ab5bb4f08953f034a3443ebe85e391555bbb8f92b09b286fa"
+  },
+  "target_id": "proposition"
+}

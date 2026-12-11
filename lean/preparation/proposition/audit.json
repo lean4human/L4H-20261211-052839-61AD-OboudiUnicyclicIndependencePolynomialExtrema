@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three is the smallest possible order of a simple cycle. At order three the triangle is the sole isomorphism type.",
+      "clause": "graph-family",
+      "conclusion": "The two comparisons and the two equality classifications apply to every graph in this connected unicyclic family at the chosen order.",
+      "definitions": "The standard simple graph type supplies symmetric irreflexive adjacency. Filtering all ordered vertex pairs counts each undirected edge twice.",
+      "dependencies": "Finite relabeling by the standard vertex type preserves connectivity, edge count, polynomial evaluations and graph isomorphism.",
+      "hypotheses": "Connectedness is imposed together with exactly twice as many ordered adjacent pairs as vertices. For a finite connected simple graph the resulting edge count is equivalent to having exactly one cycle.",
+      "nonvacuity": "The cycle on the stipulated number of vertices is connected and has one cycle at each allowed order, so the input family is inhabited.",
+      "quantifiers": "The outer natural-number quantifier ranges over each fixed order at least three. The final graph quantifier ranges over every simple graph on the finite vertex type of that size.",
+      "scope_and_credit": "The introduction on page two supplies the graph conventions. Page four fixes the graph order in the overview and attributes Question Two dot One to Oboudi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set contributes the constant one. Every singleton is independent, which gives a linear coefficient equal to the number of vertices.",
+      "clause": "polynomial-evaluation",
+      "conclusion": "The evaluation encodes exactly the polynomial used for real roots, both order inequalities and the two equality classifications.",
+      "definitions": "An independent vertex subset contributes the input raised to its cardinality. Grouping terms by cardinality yields the paper’s independence polynomial.",
+      "dependencies": "The finite powerset lists every subset of the vertex universe once. The coefficient and evaluation descriptions agree by partitioning this sum by size.",
+      "hypotheses": "The three model graphs and the arbitrary input graph are simple and have the same positive order. The subset test excludes adjacency between distinct vertices.",
+      "nonvacuity": "The subset sum is finite and includes the empty set for every graph in scope. Every allowed graph has vertices and the polynomial is nonconstant.",
+      "quantifiers": "For each real input the sum runs over every subset of the fixed finite vertex type, with the contribution determined by pairwise nonadjacency.",
+      "scope_and_credit": "The definition on page two of Beaton and Cameron uses the number of independent sets of each size, including size zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints belong to the prescribed interval. At zero all the graph evaluations are one, so pointwise equality at zero alone is irrelevant to class equality.",
+      "clause": "greatest-root-order",
+      "conclusion": "Both order uses express the paper’s weak relation. The lower comparison uses the arbitrary graph’s root, and the upper comparison uses the triangle-with-leaves graph’s root.",
+      "definitions": "The greatest-root predicate specifies membership in the real zero set and bounds every other real zero above. The evaluation of the right operand is bounded above by that of the left.",
+      "dependencies": "The subset evaluation supplies the zero set and the values being compared. IsGreatest and the closed interval express the root and interval clauses directly.",
+      "hypotheses": "The paper describes the greatest real zero for a nonempty finite graph. All operands in the comparisons come from graphs of order at least three.",
+      "nonvacuity": "The real root exists and is negative for every graph considered, as recalled on page two. The predicate requires that root as a witness.",
+      "quantifiers": "For each comparison there is a greatest real zero of its right graph’s evaluation. Every real input in the closed interval from that zero to zero is compared.",
+      "scope_and_credit": "Page three of Beaton and Cameron defines the comparison and Theorem One dot One identifies the induced order on independence-equivalence classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three all three predicates describe a triangle. At order four the two triangle attachments each add a single leaf and give isomorphic graphs.",
+      "clause": "model-graphs",
+      "conclusion": "The three predicates specify the cycle, the one-endpoint attachment of a path of length order minus three, and the attachment of that many new leaves to one triangle vertex.",
+      "definitions": "The cycle joins consecutive labels and closes at the last label. The triangle with a path uses consecutive labels and the extra edge from zero to two. The triangle with leaves joins zero to each other vertex and joins one to two.",
+      "dependencies": "Symmetrization permits either orientation of each listed edge. Consecutive edges and the closure or chord implement the indicated simple graph models.",
+      "hypotheses": "With at least three vertices the labels zero, one and two exist. Additional labels represent either new path vertices or new leaves at a single triangle vertex.",
+      "nonvacuity": "The three constructions are connected and each has one cycle at all allowed orders, so both candidate extremal classes have representatives in the family.",
+      "quantifiers": "For each allowable order the three graphs are described on the same finite vertex type. Each adjacency predicate is symmetric in the two vertex labels.",
+      "scope_and_credit": "Figure One on page four depicts the triangle with a path. The text on page five and Figure Three on page six specify the triangle with leaves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three both extremal classes coincide. At order four the cycle and triangle with one leaf share a polynomial, so the two extremes also coincide.",
+      "clause": "universal-bounds",
+      "conclusion": "The cycle is below every input graph and every input graph is below the triangle with leaves, so their classes are respectively the least and greatest.",
+      "definitions": "The comparisons are between independence-polynomial evaluations through the weak order defined using the greatest real root of the right operand in each comparison.",
+      "dependencies": "The conjunction uses the common weak-order predicate twice with the appropriate operand order. The partial order on polynomial classes was established in Theorem One dot One.",
+      "hypotheses": "The arbitrary graph is connected and unicyclic. The cycle and the triangle with leaves both have the same order and belong to that graph family.",
+      "nonvacuity": "Both comparison intervals start at greatest real zeros of nonempty graphs. Both extremal classes have explicit representatives for every order.",
+      "quantifiers": "Every connected unicyclic graph of every fixed allowable order must satisfy both weak comparisons against the two matching-order canonical graphs.",
+      "scope_and_credit": "The final paragraph of the proof of Theorem Two dot Seven on page seven states the weak comparisons for every connected unicyclic graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Many graph evaluations agree at zero. The universal real-input quantifier checks the full polynomial, including when the two extremal classes coincide.",
+      "clause": "polynomial-classes",
+      "conclusion": "Equality with the polynomial of the designated representative expresses membership in its independence-equivalence class for each biconditional.",
+      "definitions": "The graph classes are determined by identical independence polynomials. Equality of evaluations at all real inputs is equivalent to polynomial identity over the reals.",
+      "dependencies": "A nonzero real polynomial has only finitely many real zeros. This fact connects pointwise equality with equality of all independence polynomial coefficients.",
+      "hypotheses": "Both functions arise from finite sums giving real polynomial evaluations for the chosen simple graphs, so the polynomial identity criterion applies.",
+      "nonvacuity": "Every graph is equivalent to itself under this test, so in particular both designated classes have representatives among the admissible inputs.",
+      "quantifiers": "Independence equivalence requires equality at every real input for the two evaluations, regardless of which extremal comparison interval is involved.",
+      "scope_and_credit": "Page three defines independence equivalence and cites Csikvári for the partial order on its classes in Theorem One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two types coincide at order three. At order four the path attachment is a single leaf, which also gives the greatest-class representative.",
+      "clause": "least-class-equality",
+      "conclusion": "Exactly the cycle and the triangle with a path represent the least class among the eligible input graphs, with coinciding types allowed.",
+      "definitions": "Graph shape is witnessed by a bijection on the fixed vertex type preserving adjacency in both directions. Equality uses the full independence polynomial.",
+      "dependencies": "The only-if direction uses the classification of cycle-equivalent connected unicyclic graphs. The converse uses isomorphism invariance and the displayed example of independence equivalence.",
+      "hypotheses": "The input graph is a connected unicyclic simple graph of the same fixed order as the cycle and the triangle with an attached path.",
+      "nonvacuity": "The cycle represents the least class at every order and the triangle with a path has the same independence polynomial, as recorded on page three.",
+      "quantifiers": "For every eligible input graph the polynomial equality and the disjunction of the two claimed isomorphism types imply one another.",
+      "scope_and_credit": "Beaton and Cameron cite Oboudi’s cycle classification as Theorem Two dot Five and identify the cycle class as least in Theorem Two dot Seven and the conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three all model graphs are triangles and the first alternative suffices. At order four the triangle with one leaf and the four-cycle share their polynomial.",
+      "clause": "greatest-class-equality",
+      "conclusion": "The triangle with leaves represents the greatest class. The cycle on four vertices is the additional isomorphism type in that class at order four.",
+      "definitions": "Graph shape uses an adjacency-preserving bijection. The equality premise and conclusion refer to full equality of the independence polynomials.",
+      "dependencies": "Lemma Two dot Six supplies the only-if direction. In the four-vertex case its argument invokes the cycle equivalence because the two triangle attachments coincide.",
+      "hypotheses": "The input has the same fixed order as the triangle with leaves. The equality classification is used within the connected unicyclic family.",
+      "nonvacuity": "The triangle with leaves belongs to the family at every order, and the four-cycle supplies the second isomorphism type at its specified order.",
+      "quantifiers": "For every eligible input graph the greatest-class criterion is a biconditional. The additional cycle isomorphism alternative is conditioned on order four.",
+      "scope_and_credit": "Beaton and Cameron establish the upper equality classification in Lemma Two dot Six and apply it to the extremum in Theorem Two dot Seven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35808723b6091311c8e125c37d229ce1bd5c4930de112ea9a9bdee45acf465b8",
+  "repository": "lean4human/L4H-20261211-052839-61AD-OboudiUnicyclicIndependencePolynomialExtrema",
+  "reviewer_operation": "site-review-BoFepIAl7y1hEaEObt_QtFLukV_acNkIE_6JeT6_cVs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction and Question Two dot One on page four of the fixed Beaton and Cameron text establish the fixed-order question and credit Oboudi through their reference twenty-two. Pages two to three define the evaluation, greatest real zero, weak order and polynomial equivalence. The final paragraph of the proof of Theorem Two dot Seven on page seven states both weak bounds on the full family. Theorem Two dot Five, Lemma Two dot Six and the cycle equivalence on page three account for both directions of the two equality classifications. This covers both extremal classes and all their representatives within the specified family.",
+  "source_digest": "94a6ca5c763c24f654ae63a53bccf43f6d1c81c5ec951127df939c319ec345c5",
+  "target_id": "proposition"
+}
